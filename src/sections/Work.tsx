@@ -1,4 +1,5 @@
 import { projects } from "@/content/home";
+import Image from "next/image";
 export function Work() {
   return (
     <section id="work" className="section wrap">
@@ -8,8 +9,9 @@ export function Work() {
           <div>
             <h2>{p.title}</h2>
             <p className="eyebrow">{p.discipline}</p>
+            <p className="work-description">{p.description}</p>
           </div>
-          <p>{p.description}</p>
+          <Image src={p.image} alt={p.alt} width={1020} height={986} />
         </article>
       ))}
     </section>

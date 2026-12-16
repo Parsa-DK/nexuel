@@ -22,13 +22,17 @@ export function Hero() {
         </div>
       </div>
       <figure className="sculpture">
-        <Image
-          src="/art/form.webp"
-          alt="A looping sculpture of fine champagne metal filaments"
-          width={1020}
-          height={986}
-          priority
-        />
+        <picture>
+          <source media="(max-width: 560px)" srcSet="/art/ribbon-640.webp" />
+          <Image
+            src="/art/ribbon-1200.webp"
+            alt="A finely ribbed champagne-metal ribbon folded into the shape of an N"
+            width={1200}
+            height={1200}
+            loading="eager"
+            fetchPriority="high"
+          />
+        </picture>
       </figure>
     </section>
   );

@@ -1,4 +1,6 @@
 export type Project = {
+  image: string;
+  alt: string;
   title: string;
   discipline: string;
   description: string;

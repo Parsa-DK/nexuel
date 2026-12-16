@@ -186,6 +186,11 @@ h1 span {
   position: relative;
 }
 .sculpture img {
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    black 85%,
+    transparent 150%
+  );
   width: 100%;
   height: auto;
   display: block;
@@ -253,6 +258,14 @@ h2 {
 }
 .split h2 {
   margin: 0;
+}
+.work-description {
+  margin-top: 1.3rem;
+}
+.work-row img {
+  max-height: 23rem;
+  object-fit: contain;
+  width: 100%;
 }
 .split .eyebrow {
   font: 500 0.69rem/1.6 var(--font-mono);
