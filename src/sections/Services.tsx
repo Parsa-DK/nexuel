@@ -1,20 +1,21 @@
-import { services } from "@/content/home";
-const symbols = ["〈/〉", "{ }", "◇", "↗"];
+import { services } from "@/content/catalog";
+import { Art } from "@/ui/Art";
 export function Services() {
   return (
     <section id="services" className="light section">
       <div className="wrap">
-        <p className="eyebrow ruled">Services</p>
-        <h2>What we do.</h2>
-        <div className="services-grid">
-          {services.map((s, i) => (
-            <article key={s.title}>
-              <span aria-hidden="true" className="symbol">
-                {symbols[i]}
-              </span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </article>
+        <p className="eyebrow ruled">Capabilities</p>
+        <h2>What we build.</h2>
+        <div className="service-list">
+          {services.map((s) => (
+            <a href={"/services/" + s.slug + "/"} key={s.slug}>
+              <Art name={s.image} alt="" />
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.summary}</p>
+              </div>
+              <span aria-hidden="true">↗</span>
+            </a>
           ))}
         </div>
       </div>

@@ -15,7 +15,7 @@ export function Hero() {
         </h1>
         <p className="intro">{hero.description}</p>
         <div className="actions">
-          <Action href="#contact">Start a project</Action>
+          <Action href="/quote/">Request a quote</Action>
           <a className="text-link" href="#services">
             Explore services <span aria-hidden="true">↓</span>
           </a>

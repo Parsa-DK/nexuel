@@ -1,12 +1,8 @@
-import type { Contact } from "@/types/site";
 export const site = {
   name: "Nexuel",
   url: "https://nexuel.com",
-  title: "Nexuel — Technology & Digital Solutions",
+  title: "Nexuel — Technology & Design Studio",
   description:
-    "Independent design and development studio building websites, custom software and digital campaigns for businesses and agency partners.",
+    "Independent web design, business software and brand identity by Parsa Akbari.",
 };
-export const contact: Contact = {
-  email: "parsaakbari138188@gmail.com",
-  whatsapp: "+90 534 836 9403",
-};
+export const contact = { whatsapp: "+90 534 836 94 03" };

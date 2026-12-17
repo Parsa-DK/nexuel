@@ -1,3 +1,3 @@
-# src/app
+# Routes
 
-Routes, global layout and metadata. Reorder homepage sections in page.tsx. Update sitemap.ts when adding a public route.
+Each index and policy has its own route. Dynamic service and work detail pages enumerate catalog entries during export. Update sitemap.ts and export checks when adding routes.

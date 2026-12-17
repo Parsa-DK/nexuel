@@ -1,21 +1,19 @@
 import { contact } from "@/config/site";
-import { contactEmail, whatsappLink } from "@/utils/contact";
+import { telephone, whatsappLink } from "@/utils/contact";
 import { Action } from "@/ui/Links";
 export function Contact() {
   return (
     <section id="contact" className="section light">
       <div className="wrap">
-        <p className="eyebrow ruled">Contact</p>
+        <p className="eyebrow ruled">Start a conversation</p>
         <h2>What are you building?</h2>
         <div className="actions">
-          <Action href={contactEmail("Project inquiry")}>Email Parsa</Action>
-          <Action secondary href={whatsappLink()}>
+          <Action href="/quote/">Request a quote</Action>
+          <Action href={whatsappLink()} secondary>
             WhatsApp
           </Action>
+          <a href={"tel:" + telephone}>{contact.whatsapp}</a>
         </div>
-        <p className="contact-details">
-          {contact.email} <span> / </span> {contact.whatsapp}
-        </p>
       </div>
     </section>
   );

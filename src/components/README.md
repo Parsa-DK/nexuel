@@ -1,3 +1,3 @@
-# src/components
+# Components
 
-Site-wide components. Header reads navigation from content/home.ts and uses the shared brand and action components.
+Header and Footer share catalog links. QuoteDialog enhances /quote/ links with a native modal. QuoteForm is shared by the modal and standalone page. PII stays in form controls until submission.

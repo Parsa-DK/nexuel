@@ -1,0 +1,237 @@
+.mast {
+  position: sticky;
+  top: 0;
+  background: var(--color-stage);
+  z-index: 4;
+}
+.foot {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 2rem;
+  align-items: start;
+  padding-block: 4rem;
+}
+.foot > div {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+}
+.foot small {
+  grid-column: 1/-1;
+}
+.art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.page-intro {
+  padding-block: clamp(3rem, 7vw, 7rem);
+}
+.page-intro h1 {
+  max-width: 16ch;
+}
+.case-cover img {
+  max-height: 72vh;
+  object-fit: contain;
+  background: #262626;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.project > div {
+  overflow: hidden;
+}
+.project img,
+.service-list img {
+  transition: transform 0.35s;
+}
+.project:hover img,
+.service-list a:hover img {
+  transform: scale(1.025);
+}
+.project:hover {
+  text-decoration: none;
+}
+.project .eyebrow {
+  color: var(--color-champagne);
+  margin-top: 1.25rem;
+}
+.project h3,
+.process h3,
+.service-list h3 {
+  font-size: clamp(1.35rem, 2.5vw, 2.5rem);
+  letter-spacing: -0.05em;
+}
+.project-grid figure img {
+  max-height: 420px;
+  object-fit: contain;
+}
+.project-grid figcaption {
+  margin-top: 1rem;
+}
+.service-list {
+  margin-top: 2rem;
+}
+.service-list a {
+  display: grid;
+  grid-template-columns: 9rem 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  border-top: 1px solid #b6afa2;
+  padding: 1.2rem 0;
+}
+.service-list img {
+  height: 5.5rem;
+  object-fit: cover;
+}
+.process {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.process p,
+.policy p,
+.editorial h2 + p {
+  line-height: 1.7;
+  margin-top: 1rem;
+}
+.reading h2 {
+  font-size: 2rem;
+}
+.policy {
+  max-width: 850px;
+  margin-bottom: 5rem;
+}
+.form-page {
+  max-width: 850px;
+  margin-bottom: 4rem;
+}
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 660px);
+  max-height: 88dvh;
+  padding: clamp(1.4rem, 4vw, 3rem);
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  border: 0;
+}
+dialog::backdrop {
+  background: #000b;
+}
+.close {
+  float: right;
+  font-size: 2rem;
+  cursor: pointer;
+}
+.quote-form {
+  margin-top: 1.5rem;
+}
+.quote-form fieldset[hidden],
+[hidden] {
+  display: none !important;
+}
+.quote-form legend {
+  font-size: 1.6rem;
+  margin-bottom: 0.8rem;
+}
+.quote-form label {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.85rem 0;
+}
+.quote-form input:not([type="checkbox"]),
+.quote-form textarea {
+  width: 100%;
+  background: white;
+  color: #202020;
+  border: 1px solid #8c867a;
+  border-radius: 3px;
+  padding: 0.6rem;
+}
+.quote-form textarea {
+  min-height: 5rem;
+}
+.quote-form .check {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.quote-form a {
+  text-decoration: underline;
+}
+.quote-form button {
+  cursor: pointer;
+}
+.quote-form [role="alert"] {
+  color: inherit;
+}
+.form-page .eyebrow {
+  color: var(--color-champagne);
+}
+.section {
+  scroll-margin-top: 7rem;
+}
+@media (max-width: 760px) {
+  .foot,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .service-list a {
+    grid-template-columns: 4.2rem 1fr auto;
+    gap: 0.8rem;
+  }
+  .service-list img {
+    height: 3.7rem;
+  }
+  .foot {
+    grid-template-columns: 1fr 1fr;
+  }
+  .header .action {
+    padding: 0.55rem;
+  }
+  .mast .header {
+    gap: 0.5rem;
+  }
+  .project-grid {
+    gap: 2.4rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0.2;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .hero .sculpture,
+  dialog[open],
+  .page-intro {
+    animation: rise 0.45s ease-out;
+  }
+  .action:active {
+    transform: scale(0.985);
+  }
+  @supports (animation-timeline: view()) {
+    .project img {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project img,
+  .service-list img {
+    transition: none;
+  }
+}

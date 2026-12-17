@@ -1,3 +1,3 @@
-# src/content
+# Content
 
-Editable homepage text and project records. Add verified project details to the projects array in home.ts.
+Edit catalog.ts for service pages, project galleries, process and navigation. Keep API service identifiers synchronized. home.ts holds positioning and founder copy.

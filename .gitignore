@@ -3,5 +3,7 @@ node_modules/
 out/
 *.tsbuildinfo
 .env*
+.dev.vars*
 .wrangler/
 next-env.d.ts
+.wrangler-preview.*

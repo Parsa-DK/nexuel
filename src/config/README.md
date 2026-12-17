@@ -1,3 +1,3 @@
-# src/config
+# Public configuration
 
-Production origin, metadata and contact destinations. Edit site.ts and run the export checks after changes.
+site.ts contains public metadata and the phone number. Store email configuration only in Worker secrets.

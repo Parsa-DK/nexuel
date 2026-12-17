@@ -1,17 +1,18 @@
 import assert from "node:assert/strict";
 import { readFile, access } from "node:fs/promises";
-const html = await readFile("out/index.html", "utf8");
-for (const id of ["services", "work", "studio", "partnerships", "contact"])
-  assert.ok(html.includes('id="' + id + '"'), id);
-for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
-  assert.ok(html.includes('id="' + id + '"'), id);
-for (const file of [
-  "out/robots.txt",
-  "out/sitemap.xml",
-  "out/404.html",
-  "out/art/form.webp",
-  "out/art/share.jpg",
-])
-  await access(file);
-assert.ok(html.includes("og:image"));
-console.log("Static export, section links and metadata verified.");
+const map = await readFile("out/sitemap.xml", "utf8");
+const urls = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+  (m) => new URL(m[1]).pathname,
+);
+assert.equal(urls.length, 14);
+for (const url of urls) {
+  const html = await readFile("out" + url + "index.html", "utf8");
+  assert.ok(html.includes("<h1"));
+  assert.ok(!html.includes("mailto:"));
+  for (const [, href] of html.matchAll(/href="(\/[^"?#]*)"/g)) {
+    await access("out" + href + (href.endsWith("/") ? "index.html" : ""));
+  }
+}
+console.log(
+  "Verified metadata routes and internal links on " + urls.length + " pages.",
+);

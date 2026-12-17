@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { site } from "@/config/site";
 import "@/styles/site.css";
+import "@/styles/v2.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { QuoteDialog } from "@/components/QuoteDialog";
 export const metadata: Metadata = {
   icons: { icon: "/art/nexuel.png" },
   metadataBase: new URL(site.url),
@@ -31,7 +35,15 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <QuoteDialog />
+      </body>
     </html>
   );
 }

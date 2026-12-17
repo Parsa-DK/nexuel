@@ -1,3 +1,3 @@
-# src/sections
+# Sections
 
-One component per homepage section. Each section owns its semantic markup. Preserve anchor IDs used by navigation.
+Reusable homepage and index sections include Hero, Services, Work, Process, Studio and Contact. The root layout supplies the global navigation.

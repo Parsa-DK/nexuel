@@ -8,7 +8,8 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "check": "prettier --check . && npm run lint && npm run typecheck && npm run build && node scripts/check-export.mjs"
+    "check": "prettier --check . && npm run lint && npm run typecheck && npm run build && node scripts/check-export.mjs && node --test scripts/quote.test.mjs",
+    "preview": "wrangler dev --local"
   },
   "dependencies": {
     "next": "^16.0.0",
@@ -25,6 +26,7 @@
     "postcss": "^8.5.0",
     "prettier": "^3.6.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "~5.9.0"
+    "typescript": "~5.9.0",
+    "wrangler": "^4.175.0"
   }
 }
