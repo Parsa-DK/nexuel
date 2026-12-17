@@ -1,20 +1,19 @@
-# Deploy to Cloudflare Pages
+# V2 preview and rollback
 
-## Connect GitHub
+Verified GitHub production-branch baseline: `e3e2f1eb1e4b28b1c13f0c210e7d887881104f1b`. The remote backup branch is `backup/website-v1`; annotated tag `website-v1` identifies the same tree. Cloudflare deployment metadata is required to independently identify the commit serving traffic.
 
-1. In Cloudflare, open Workers & Pages, create a Pages application and choose Git integration.
-2. Authorize the Cloudflare GitHub app for `Parsa-DK/nexuel` and select the repository.
-3. Select production branch `main`, repository root, build command `npm run build` and output directory `out`. Set `NODE_VERSION` to `22.24.0` in production and preview builds.
-4. Deploy. Open the assigned pages.dev URL and check the homepage, its images, section anchors, robots.txt and sitemap.xml. Subsequent production pushes rebuild the site.
+## Isolated Worker
 
-## Attach nexuel.com
+Use Node 22.24+, `npm ci`, `npm run check`, then `npm run preview` locally. The checked-in Wrangler configuration targets `nexuel-v2-preview` with no custom routes. Assets come from `out`; only `/api/*` is Worker-first. Authenticate Wrangler in the intended account before running `npx wrangler deploy` for a persistent preview. Preview assets carry a noindex header. Remove that header only in an approved production release.
 
-The domain is registered at Hostinger. Public DNS reported chase.ns.cloudflare.com and nancy.ns.cloudflare.com during setup. Confirm the zone is active in the account hosting Pages. Review the existing zone records and export a backup before changing DNS. Preserve mail, verification and unrelated host records.
+## Quote delivery
 
-In the Pages project open Custom domains, add `nexuel.com`, and review the proposed apex record. If it conflicts with an existing production service, resolve that with the owner before replacing it. Wait for the domain to show Active, then check https://nexuel.com in a fresh browser and verify the TLS certificate, hero, contact links and metadata. A successful local build or a pages.dev preview alone does not confirm apex deployment.
+Verify a sending identity in Resend. For an initial delivery test to the Resend account owner's verified mailbox, the provider test sender may suffice. Configure three server-side secrets using `npx wrangler secret put RESEND_API_KEY`, `npx wrangler secret put QUOTE_FROM` and `npx wrangler secret put QUOTE_TO` against the preview Worker. Enter the owner-confirmed destination privately. Locally, set the same values in ignored `.dev.vars`. Never use NEXT_PUBLIC variables for delivery. Only enable a deliverability test with the owner's approval. Verify receipt in the mailbox; a provider message ID confirms acceptance only.
 
-## Recovery
+The endpoint validates sizes and fields, rejects cross-origin submissions, checks a honeypot and enforces five requests per minute per IP using the Workers rate-limit binding. The limit is enforced per Cloudflare location. The service sends plain text with a fixed recipient and sender. The user email is the reply-to. No project records are persisted by the application.
 
-Inspect the deployment log for the Node version and output path. For a broken release, use the Pages deployment history to roll back to a verified production deployment and revert the faulty Git commit to keep future deployments consistent.
+## Rollback
 
-[Cloudflare static Next.js guide](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/) · [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+Until review is approved, keep production on its existing release. If a later production deployment needs reverting, choose the previously verified Worker deployment in Cloudflare version history and restore it. Use the V1 Git tag to rebuild that version if needed. Reconcile the production branch using a reviewed revert commit. Preserve the current domain, nameservers and mail records.
+
+[Workers static assets](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/) · [Rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) · [Resend email API](https://resend.com/docs/api-reference/emails/send-email)

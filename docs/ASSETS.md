@@ -10,3 +10,7 @@ All production artwork is stored under `public/art`. The supplied palette and mo
 | share.jpg                         | Original social card combining the procedural sculpture, site name and service descriptor.                                                                                                                                                                   | JPEG, 1200 × 630             |
 
 The generated imagery illustrates Nexuel’s own identity. No stock asset or third-party client imagery is included. The project owner supplied the logo for website use. No separate stock license applies to the generated and procedural works.
+
+## V2 assets
+
+All V2 production images live in public/work. Katharos authorized preview materials include desktop and mobile captures of the live website, plus the office, hotel, school and glass-cleaning print pieces supplied by the owner. The Drivezy dashboard and empty model form were extracted from report pages 4 and 6. Selecting record-free views excludes identities, credentials, vehicle registrations and customer data. The cover combines these actual interface captures. The academic report stays outside Git. Brand-card uses only the business card front. Studio is an original ImageGen editorial still life of ivory paper, a brass ruler and a laptop, created for V2. It illustrates the studio approach. Keep source-dependent client imagery within the approved portfolio use; confirm rights before production.
