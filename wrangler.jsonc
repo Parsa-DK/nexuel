@@ -1,6 +1,13 @@
 {
   "name": "nexuel-v2-preview",
   "main": "worker/index.mjs",
+  "vars": { "QUOTE_FROM": "inquiries@quotes.nexuel.com" },
+  "send_email": [
+    {
+      "name": "QUOTE_MAIL",
+      "allowed_sender_addresses": ["inquiries@quotes.nexuel.com"],
+    },
+  ],
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./out",

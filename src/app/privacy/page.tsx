@@ -15,9 +15,9 @@ export default function Page() {
         <p>
           Cloudflare hosts the website and processes network information to
           serve pages and limit repeated submissions. The Worker forwards
-          accepted inquiries through Resend to the studio mailbox. The
-          application has no inquiry database. Mail may remain in the studio
-          mailbox and provider systems.
+          accepted inquiries through Cloudflare Email Service to the studio
+          mailbox. The application has no inquiry database. Mail may remain in
+          the studio mailbox and provider systems.
         </p>
         <p>
           To ask about your data or request correction or deletion, call Nexuel

@@ -10,3 +10,5 @@
 ## V2 preview
 
 Added dedicated service pages, Katharos and Drivezy case studies, founder and contact pages, privacy and cookie information, responsive artwork, and a two-step quote flow backed by Cloudflare Workers and Resend. Removed the public personal email and event-specific content.
+
+Preview quote delivery uses Cloudflare Email Service with a private recipient and dedicated sending subdomain.

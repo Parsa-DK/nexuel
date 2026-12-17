@@ -8,7 +8,7 @@ Use Node 22.24+, `npm ci`, `npm run check`, then `npm run preview` locally. The 
 
 ## Quote delivery
 
-Verify a sending identity in Resend. For an initial delivery test to the Resend account owner's verified mailbox, the provider test sender may suffice. Configure three server-side secrets using `npx wrangler secret put RESEND_API_KEY`, `npx wrangler secret put QUOTE_FROM` and `npx wrangler secret put QUOTE_TO` against the preview Worker. Enter the owner-confirmed destination privately. Locally, set the same values in ignored `.dev.vars`. Never use NEXT_PUBLIC variables for delivery. Only enable a deliverability test with the owner's approval. Verify receipt in the mailbox; a provider message ID confirms acceptance only.
+Enable Cloudflare Email Sending for quotes.nexuel.com and verify the destination address in the same account. The preview uses its QUOTE_MAIL binding and the configured QUOTE_FROM sender. Set the private recipient with `npx wrangler secret put QUOTE_TO --name nexuel-v2-preview`. Local tests use a stub mail binding. Use the hosted quote page for an authorized delivery check.
 
 The endpoint validates sizes and fields, rejects cross-origin submissions, checks a honeypot and enforces five requests per minute per IP using the Workers rate-limit binding. The limit is enforced per Cloudflare location. The service sends plain text with a fixed recipient and sender. The user email is the reply-to. No project records are persisted by the application.
 
@@ -16,4 +16,4 @@ The endpoint validates sizes and fields, rejects cross-origin submissions, check
 
 Until review is approved, keep production on its existing release. If a later production deployment needs reverting, choose the previously verified Worker deployment in Cloudflare version history and restore it. Use the V1 Git tag to rebuild that version if needed. Reconcile the production branch using a reviewed revert commit. Preserve the current domain, nameservers and mail records.
 
-[Workers static assets](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/) · [Rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) · [Resend email API](https://resend.com/docs/api-reference/emails/send-email)
+[Workers static assets](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/) · [Rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) · [Cloudflare Email Sending](https://developers.cloudflare.com/email-service/get-started/send-emails/)

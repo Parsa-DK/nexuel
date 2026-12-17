@@ -47,7 +47,7 @@ export function validate(v) {
     (!v.website || /^https?:\/\/[^\s]+$/i.test(v.website))
   );
 }
-export async function handle(request, env, send = fetch) {
+export async function handle(request, env) {
   if (new URL(request.url).pathname !== "/api/quote")
     return env.ASSETS.fetch(request);
   if (request.method !== "POST") return respond(405);
@@ -81,7 +81,7 @@ export async function handle(request, env, send = fetch) {
       return respond(400);
     }
     if (!validate(v)) return respond(422);
-    if (!env.RESEND_API_KEY || !env.QUOTE_FROM || !env.QUOTE_TO)
+    if (!env.QUOTE_MAIL || !env.QUOTE_FROM || !env.QUOTE_TO)
       return respond(503);
     const text = [
       "services",
@@ -97,21 +97,14 @@ export async function handle(request, env, send = fetch) {
     ]
       .map((k) => k.toUpperCase() + "\n" + (v[k] || "—"))
       .join("\n\n");
-    const result = await send("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: "Bearer " + env.RESEND_API_KEY,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: env.QUOTE_FROM,
-        to: [env.QUOTE_TO],
-        reply_to: v.email,
-        subject: "Nexuel project inquiry",
-        text,
-      }),
+    const result = await env.QUOTE_MAIL.send({
+      from: env.QUOTE_FROM,
+      to: env.QUOTE_TO,
+      replyTo: v.email,
+      subject: "Nexuel project inquiry",
+      text,
     });
-    if (!result.ok || !(await result.json()).id) return respond(502);
+    if (!result?.messageId) return respond(502);
     return respond(200, true);
   } catch {
     return respond(503);

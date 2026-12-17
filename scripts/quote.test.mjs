@@ -19,13 +19,9 @@ const env = {
   QUOTE_LIMIT: { limit: async () => ({ success: true }) },
   QUOTE_TO: "test@example.com",
   QUOTE_FROM: "site@example.com",
-  RESEND_API_KEY: "local-placeholder",
+  QUOTE_MAIL: { send: async () => ({ messageId: "test-only" }) },
 };
-async function submit(
-  body,
-  bindings = env,
-  send = async () => Response.json({ id: "test-only" }),
-) {
+async function submit(body, bindings = env) {
   return handle(
     new Request("https://preview.test/api/quote", {
       method: "POST",
@@ -36,13 +32,13 @@ async function submit(
       body: JSON.stringify(body),
     }),
     bindings,
-    send,
   );
 }
 test("acceptance requires provider confirmation", async () => {
   assert.equal((await submit(data)).status, 200);
   assert.equal(
-    (await submit(data, env, async () => Response.json({}))).status,
+    (await submit(data, { ...env, QUOTE_MAIL: { send: async () => ({}) } }))
+      .status,
     502,
   );
   assert.equal((await submit(data, { ...env, QUOTE_TO: "" })).status, 503);

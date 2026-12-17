@@ -14,4 +14,4 @@ App Router renders every public route at build time. Services and project detail
 | worker                   | Worker-first quote endpoint, validation, abuse controls and email delivery                                              |
 | scripts                  | Static-link verification and isolated API tests                                                                         |
 
-Browser → same-origin /api/quote → rate limiter → server validation → Resend → studio inbox. Missing secrets or provider failure produce a recoverable error. The client retains values while the form remains open. Catalog service slugs also form the server allowlist; update both when changing them.
+Browser → same-origin /api/quote → rate limiter → server validation → Cloudflare Email Service → studio inbox. Missing secrets or provider failure produce a recoverable error. The client retains values while the form remains open. Catalog service slugs also form the server allowlist; update both when changing them.
