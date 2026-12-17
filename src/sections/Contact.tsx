@@ -1,5 +1,4 @@
-import { contact } from "@/config/site";
-import { telephone, whatsappLink } from "@/utils/contact";
+import { whatsappLink } from "@/utils/contact";
 import { Action } from "@/ui/Links";
 export function Contact() {
   return (
@@ -12,7 +11,6 @@ export function Contact() {
           <Action href={whatsappLink()} secondary>
             WhatsApp
           </Action>
-          <a href={"tel:" + telephone}>{contact.whatsapp}</a>
         </div>
       </div>
     </section>

@@ -9,7 +9,10 @@ export function Services() {
         <div className="service-list">
           {services.map((s) => (
             <a href={"/services/" + s.slug + "/"} key={s.slug}>
-              <Art name={s.image} alt="" />
+              <figure>
+                <Art name={s.image} alt={s.alt} />
+                <figcaption>Illustrative concept</figcaption>
+              </figure>
               <div>
                 <h3>{s.title}</h3>
                 <p>{s.summary}</p>

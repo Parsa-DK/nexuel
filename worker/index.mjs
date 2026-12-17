@@ -40,9 +40,7 @@ export function validate(v) {
   )
     return false;
   return (
-    ["description", "objectives", "timeline", "name"].every((k) =>
-      v[k].trim(),
-    ) &&
+    ["description", "name"].every((k) => v[k].trim()) &&
     /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v.email) &&
     (!v.website || /^https?:\/\/[^\s]+$/i.test(v.website))
   );

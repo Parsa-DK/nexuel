@@ -17,3 +17,7 @@ The endpoint validates sizes and fields, rejects cross-origin submissions, check
 Until review is approved, keep production on its existing release. If a later production deployment needs reverting, choose the previously verified Worker deployment in Cloudflare version history and restore it. Use the V1 Git tag to rebuild that version if needed. Reconcile the production branch using a reviewed revert commit. Preserve the current domain, nameservers and mail records.
 
 [Workers static assets](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/) · [Rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) · [Cloudflare Email Sending](https://developers.cloudflare.com/email-service/get-started/send-emails/)
+
+## V2.1 production
+
+Run npm run check, then npx wrangler deploy --env production for the nexuel Worker at nexuel.com. Configure QUOTE_TO separately on this environment. The default deployment target is the isolated preview. Tag website-v2 preserves the earlier implementation.

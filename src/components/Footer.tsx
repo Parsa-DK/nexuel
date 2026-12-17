@@ -18,10 +18,14 @@ export function Footer() {
       <div>
         <Brand />
         <p>Independent technology and design.</p>
-        <a href={"tel:" + telephone}>{contact.whatsapp}</a>
+        <a href={"tel:" + telephone}>
+          <span aria-hidden="true">☎ </span>
+          {contact.whatsapp}
+        </a>
       </div>
       {groups.map((links, i) => (
         <div key={i}>
+          <h2 className="eyebrow">{["Studio", "Services", "Explore"][i]}</h2>
           {links.map(([l, u]) => (
             <a key={u} href={u}>
               {l}

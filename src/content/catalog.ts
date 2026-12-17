@@ -3,8 +3,8 @@ export const services = [
     slug: "web-development",
     title: "Web design & development",
     summary: "Make the path from first visit to first inquiry clear.",
-    image: "katharos",
-    alt: "Katharos service website on desktop and mobile",
+    image: "web-study",
+    alt: "Architecture publication on laptop and mobile",
     deliverables:
       "A content map, responsive interface, accessible page templates and a deployment handover.",
     use: "For service businesses whose customers need to understand an offer, compare options and get in touch.",
@@ -15,8 +15,8 @@ export const services = [
     slug: "custom-software",
     title: "Custom business software",
     summary: "Bring the tools behind your business into one workflow.",
-    image: "drivezy",
-    alt: "Drivezy inventory and business management screens",
+    image: "software-study",
+    alt: "Dealership analysis interface concept",
     deliverables:
       "Workflow maps, tested interfaces, searchable records and document generation scoped to the project.",
     use: "For teams moving information between spreadsheets, customer records and paper forms.",
@@ -28,8 +28,8 @@ export const services = [
     title: "Design & brand identity",
     summary:
       "Build a visual identity that holds together across print and screen.",
-    image: "brand-card",
-    alt: "Nexuel printed business card front",
+    image: "identity-study",
+    alt: "Foil-stamped stationery and type samples",
     deliverables:
       "Identity concepts, a working palette, typographic guidelines and production-ready brand assets.",
     use: "For businesses introducing a new identity or bringing inconsistent materials into one system.",
@@ -40,8 +40,8 @@ export const services = [
     slug: "digital-advertising",
     title: "Digital advertising",
     summary: "Connect a focused message to the right landing page.",
-    image: "studio",
-    alt: "Editorial still life of paper samples and a laptop",
+    image: "campaign-study",
+    alt: "Amber outdoor campaign and mobile creative",
     deliverables:
       "Campaign concepts, channel-specific creative, landing page recommendations and a measurement plan.",
     use: "For businesses introducing a service or testing how different audiences respond to an offer.",

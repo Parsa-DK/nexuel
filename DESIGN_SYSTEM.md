@@ -17,3 +17,5 @@ Action links use filled or outlined treatments. All focusable controls need a vi
 ## V2 portfolio and interaction
 
 Use a paired image-led grid for projects, horizontal rows for capabilities, and full-width editorial plates on detail pages. Use real project colors inside the neutral studio palette. The sticky navigation keeps the quote entry point available. The native dialog, image reveals and button transitions respect reduced-motion preferences.
+
+V2.1 pairs staggered editorial service compositions with a feathered, gently moving ribbon. Native cross-document transitions and form-step motion honor reduced motion.

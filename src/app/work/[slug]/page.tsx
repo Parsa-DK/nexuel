@@ -24,9 +24,11 @@ export default async function Page(props: Props) {
   const p = await get(props);
   return (
     <>
-      <PageIntro label={p.kind} title={p.title} summary={p.summary} />
-      <div className="wrap case-cover">
-        <Art name={p.image} alt={p.alt} />
+      <div className={"feature work-feature " + p.slug}>
+        <PageIntro label={p.kind} title={p.title} summary={p.summary} />
+        <div className="wrap case-cover">
+          <Art name={p.image} alt={p.alt} />
+        </div>
       </div>
       <section className="wrap section process reading">
         {[

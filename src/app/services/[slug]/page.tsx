@@ -24,9 +24,14 @@ export default async function Page(props: Props) {
   const p = await get(props);
   return (
     <>
-      <PageIntro label={"Services"} title={p.title} summary={p.summary} />
-      <div className="wrap case-cover">
-        <Art name={p.image} alt={p.alt} />
+      <div className={"feature service-feature " + p.slug}>
+        <PageIntro label={"Services"} title={p.title} summary={p.summary} />
+        <div className="wrap case-cover">
+          <figure>
+            <Art name={p.image} alt={p.alt} />
+            <figcaption>Illustrative concept</figcaption>
+          </figure>
+        </div>
       </div>
       <section className="wrap section process reading">
         {[
@@ -40,6 +45,17 @@ export default async function Page(props: Props) {
           </div>
         ))}
       </section>
+      <div className="wrap related">
+        <a
+          href={
+            p.slug === "custom-software"
+              ? "/work/drivezy-mix-automobile/"
+              : "/work/katharos-reinigung/"
+          }
+        >
+          Explore related work ↗
+        </a>
+      </div>
       <Contact />
     </>
   );

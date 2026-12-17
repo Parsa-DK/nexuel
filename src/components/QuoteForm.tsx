@@ -3,9 +3,9 @@ import { useRef, useState } from "react";
 import { services } from "@/content/catalog";
 const fields = [
   ["description", "Project description", "textarea", true],
-  ["objectives", "Business objectives", "textarea", true],
+  ["objectives", "Business objectives (optional)", "textarea", false],
   ["website", "Existing website (optional)", "url", false],
-  ["timeline", "Preferred timeline", "text", true],
+  ["timeline", "Preferred timeline (optional)", "text", false],
   ["name", "Full name", "text", true],
   ["company", "Company (optional)", "text", false],
   ["email", "Email address", "email", true],
@@ -98,7 +98,10 @@ export function QuoteForm() {
         }
       }}
     >
-      <p className="eyebrow">Step {step} of 2</p>
+      <p className="eyebrow">
+        Step {step} of 2{" "}
+        <progress aria-label="Quote progress" value={step} max={2} />
+      </p>
       {[1, 2].map((n) => (
         <fieldset key={n} hidden={step !== n} disabled={step !== n}>
           <legend>{n === 1 ? "Your project" : "Contact details"}</legend>

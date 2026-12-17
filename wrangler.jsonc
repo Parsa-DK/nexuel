@@ -25,4 +25,24 @@
       },
     },
   ],
+  "env": {
+    "production": {
+      "name": "nexuel",
+      "routes": [{ "pattern": "nexuel.com", "custom_domain": true }],
+      "vars": { "QUOTE_FROM": "inquiries@quotes.nexuel.com" },
+      "send_email": [
+        {
+          "name": "QUOTE_MAIL",
+          "allowed_sender_addresses": ["inquiries@quotes.nexuel.com"],
+        },
+      ],
+      "ratelimits": [
+        {
+          "name": "QUOTE_LIMIT",
+          "namespace_id": "1003",
+          "simple": { "limit": 5, "period": 60 },
+        },
+      ],
+    },
+  },
 }
